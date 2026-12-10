@@ -1,0 +1,25 @@
+[project]
+name = "fitness"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Melina", email = "72397189+zmelina99@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "garmin-fit-sdk>=21.223.0",
+    "garminconnect>=0.3.22",
+]
+
+[project.scripts]
+fitness = "fitness:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

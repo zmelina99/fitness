@@ -1,0 +1,14 @@
+{
+  "race": { "name": "Sample duathlon", "date": "2027-03-20", "format": "5 km run · 20 km bike · 2.5 km run", "goal": "6:00/km" },
+  "weeks": [
+    { "label": "Week 1", "start": "2027-03-01", "sessions": [
+      { "date": "2027-03-02", "type": "quality", "title": "4 × 3'", "detail": "Hard / 2' walk." },
+      { "date": "2027-03-03", "type": "easy", "title": "Easy 30'", "detail": "" },
+      { "date": "2027-03-06", "type": "test", "title": "2 km time trial", "detail": "Baseline." }
+    ]},
+    { "label": "Race week", "start": "2027-03-15", "sessions": [
+      { "date": "2027-03-17", "type": "easy", "title": "Easy 20'", "detail": "" },
+      { "date": "2027-03-20", "type": "race", "title": "RACE", "detail": "" }
+    ]}
+  ]
+}

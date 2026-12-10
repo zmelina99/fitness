@@ -1,0 +1,19 @@
+# Personal data never goes in the repo
+data/
+*.fit
+*.db
+*.sqlite
+.garminconnect/
+.env
+.env.*
+
+# Tooling
+node_modules/
+dist/
+.venv/
+__pycache__/
+.DS_Store
+.claude/settings.local.json
+
+# Personal athlete profile (health info) stays local
+.claude/skills/fitness-profile/

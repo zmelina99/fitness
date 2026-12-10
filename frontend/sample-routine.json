@@ -1,0 +1,11 @@
+{
+  "sessions": [
+    { "name": "Lower", "lifts": [
+      { "name": "Back squat", "sets": 3, "reps": 8, "kg": 40, "lo": 6, "hi": 10 },
+      { "name": "Leg curl", "sets": 2, "reps": 12, "kg": 25, "lo": 10, "hi": 15, "note": "Slow lowering" }
+    ]},
+    { "name": "Upper", "lifts": [
+      { "name": "Dumbbell press", "sets": 3, "reps": 10, "kg": 10, "lo": 8, "hi": 12 }
+    ]}
+  ]
+}

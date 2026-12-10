@@ -1,0 +1,22 @@
+{
+  "name": "fitness-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check:load": "tsc src/load.check.ts --ignoreConfig --outDir node_modules/.cache/loadcheck --module commonjs --target es2022 --skipLibCheck --esModuleInterop --resolveJsonModule --types node && echo '{\"type\":\"commonjs\"}' > node_modules/.cache/loadcheck/package.json && node node_modules/.cache/loadcheck/src/load.check.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
