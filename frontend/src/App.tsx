@@ -63,7 +63,7 @@ export function App() {
         {error && plan === undefined && <p className="note">{error}</p>}
         {store && !store.live && <p className="note">Preview mode: sample plan, data saved in this browser only.</p>}
         {tab === 'overview' && <OverviewView plan={plan} status={status} workouts={gym} pain={pain} coach={latestNote(coach)} runs={runs} wellness={wellness} sync={sync} garminStrength={strength} efforts={efforts} store={store} />}
-        {tab === 'coach' && <CoachView days={coach} />}
+        {tab === 'coach' && <CoachView days={coach} ask={{ plan, status, gym, pain, coach, runs, wellness, strength, efforts }} />}
         {tab === 'plan' && <PlanView plan={plan} status={status} areas={areas} store={store} activities={runs} />}
         {tab === 'gym' && <GymView workouts={gym} routine={routine} areas={areas} store={store} garmin={strength} />}
         {tab === 'pain' && <PainView entries={pain} areas={areas} store={store} />}

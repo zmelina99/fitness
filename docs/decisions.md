@@ -5,6 +5,19 @@ Newest first. Status is **Accepted**, **Proposed** or **Superseded**.
 
 ---
 
+## 013 · "Ask Claude" button in the Coach tab
+**Status:** Accepted · 2026-12-10
+
+**Decision.** The Coach tab has a question box. It uses the artifact `sample` capability, which asks Claude from the page itself, so no backend, API key or scheduled task is needed. Each question carries a short text briefing built in the app (`frontend/src/askContext.ts`): the next 7 days of plan, the last 4 weeks of runs and other cardio, 3 weeks of gym and pain check-ins, 10 days of Garmin recovery, the training-load ratio and the latest coach note. Claude has no memory between questions, so the page also resends the conversation so far.
+
+**Trade-offs.**
+- Answers are not saved, so there is no history to leak or maintain.
+- The briefing is sent to Claude on each question. That is the same claude.ai account that already holds the data (decision 007).
+- The box is hidden when the capability is unavailable, for example in the local `npm run dev` preview, so it can only be tried in the published artifact.
+- The briefing is capped to recent weeks to keep answers fast. Questions about older history will get "the data doesn't show that".
+
+---
+
 ## 012 · Progress chart per activity, computed in the app
 **Status:** Accepted · 2026-12-10
 
