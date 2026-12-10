@@ -5,6 +5,19 @@ Newest first. Status is **Accepted**, **Proposed** or **Superseded**.
 
 ---
 
+## 014 · Ask Claude can propose plan changes, but only you apply them
+**Status:** Accepted · 2026-12-10
+
+**Decision.** Ask Claude has three tools: move a session to an empty day, swap two days, and edit a session's title, detail or type. A tool never writes to the database. It adds the change to a "Proposed plan changes" box, and the plan is saved to `plan/current` only when you tap Apply. Dismiss throws the proposals away.
+
+**Rules, enforced in code (`frontend/src/planEdit.ts`, not left to the model).** Past days cannot change. Days already marked done or missed cannot change. A move needs an empty target day, so a full day needs a swap. Nothing can go before the plan starts or after the race. A second proposal is checked against the first. Checked by `planEdit.check.ts`.
+
+**Why propose first.** The model can misread "move Thursday's run", and a wrong plan edit is easy to miss on a phone. One tap to confirm costs little.
+
+**Not covered.** Adding or deleting sessions, and changing the gym routine. The scheduled coach task also writes the plan, so a change made here can be overwritten if that task reloads the plan.
+
+---
+
 ## 013 · "Ask Claude" button in the Coach tab
 **Status:** Accepted · 2026-12-10
 

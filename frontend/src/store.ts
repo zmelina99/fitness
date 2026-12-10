@@ -77,6 +77,7 @@ export interface Store {
   live: boolean
   watchPlan(cb: (p: Plan | null) => void, err: (e: unknown) => void): Unsub
   watchStatus(cb: (s: Status) => void): Unsub
+  savePlan(p: Plan): Promise<void>
   watchRoutine(cb: (r: Routine | null) => void): Unsub
   watchAreas(cb: (a: string[]) => void): Unsub
   watchPain(cb: (p: Pain[]) => void): Unsub
@@ -103,6 +104,7 @@ function cloud(db: any): Store {
   return {
     live: true,
     watchPlan: (cb, err) => db.doc('plan/current').onSnapshot((s: any) => cb(s.exists ? (s.data() as Plan) : null), err),
+    savePlan: (p) => db.doc('plan/current').set(p),
     watchRoutine: (cb) => db.doc('routine/current').onSnapshot((s: any) => cb(s.exists ? (s.data() as Routine) : null), () => cb(null)),
     watchAreas: (cb) => db.doc('settings/pain').onSnapshot((s: any) => cb(s.exists ? s.data().areas ?? [] : []), () => cb([])),
     watchPain: (cb) => db.collection('pain').onSnapshot((q: any) => cb(q.docs.map((d: any) => d.data() as Pain)), () => cb([])),
@@ -135,7 +137,8 @@ function local(): Store {
   const watch = <T,>(k: string, d: T, cb: (v: T) => void) => { const f = () => cb(read(k, d)); subs.add(f); f(); return () => { subs.delete(f) } }
   return {
     live: false,
-    watchPlan: (cb) => { cb(sample as Plan); return () => {} },
+    watchPlan: (cb) => watch<Plan>('plan', sample as Plan, cb),
+    savePlan: async (p) => write('plan', p),
     watchRoutine: (cb) => { cb(sampleRoutine as Routine); return () => {} },
     watchAreas: (cb) => { cb(['Knee', 'Lower back', 'Shoulder']); return () => {} },
     watchPain: (cb) => watch<Pain[]>('pain', [], cb),

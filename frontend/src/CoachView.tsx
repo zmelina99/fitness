@@ -1,4 +1,4 @@
-import { fmt, type CoachDay, type CoachNote } from './store'
+import { fmt, type CoachDay, type CoachNote, type Store } from './store'
 import { AskClaude } from './AskClaude'
 import type { AskData } from './askContext'
 
@@ -12,7 +12,7 @@ export function latestNote(days?: CoachDay[]) {
   if (d.morning) return { note: d.morning, slot: 'Morning' }
 }
 
-export function CoachView({ days, ask }: { days?: CoachDay[]; ask: AskData }) {
+export function CoachView({ days, ask, store }: { days?: CoachDay[]; ask: AskData; store?: Store }) {
   if (!days) return <p className="note">Loading…</p>
   const sorted = [...days].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14)
   return (
@@ -22,7 +22,7 @@ export function CoachView({ days, ask }: { days?: CoachDay[]; ask: AskData }) {
         <h1>Daily check-ins</h1>
         <p>A plan for the day at 9:00 and a review at 22:00, from your plan, gym log, pain check-ins and Garmin runs.</p>
       </header>
-      <AskClaude data={ask} />
+      <AskClaude data={ask} store={store} />
       {!sorted.length && <p className="note">No notes yet. The first one arrives at the next 9:00 or 22:00 run.</p>}
       {sorted.map((d) => (
         <section key={d.date} className="week">

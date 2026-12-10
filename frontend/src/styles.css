@@ -213,3 +213,7 @@ details.liftrow .laps { margin: 0 12px 12px; width: calc(100% - 24px) }
 .ask form button:disabled { opacity: .5 }
 .ask .q { margin: 0; font-weight: 600 } .ask .a { margin: 0; white-space: pre-wrap; padding-left: 10px; border-left: 3px solid var(--red) }
 .ask small { color: var(--muted) } .ask .link { background: none; border: 0; color: var(--muted); text-decoration: underline; justify-self: start; cursor: pointer; padding: 0 }
+.proposal { display: grid; gap: 6px; padding: 10px; border: 2px solid var(--red); border-radius: 10px }
+.proposal ul { margin: 0; padding-left: 18px; list-style: disc }
+.proposal button { min-height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer }
+.proposal button.ghost { background: none; color: var(--ink); border: 1px solid var(--line) }
